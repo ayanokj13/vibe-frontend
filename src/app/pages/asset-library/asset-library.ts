@@ -20,6 +20,7 @@ export class AssetLibrary implements OnInit {
     this.assets = this.assetService.getDemoAssets();
   }
 
+
   launchWithAsset(asset: ProductAsset) {
     this.router.navigate(['/creator'], { state: { presetAsset: asset } });
   }

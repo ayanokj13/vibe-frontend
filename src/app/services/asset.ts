@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { environment } from '../../environments/environment';
 
 export interface ProductAsset {
   brandName: string;
@@ -23,7 +24,7 @@ export class AssetService {
         audience: '25-35',
         objective: 'Conversions',
         vibe: 'Luxury',
-        imageUrl: 'http://localhost:8000/static/images/P1V1.png'
+        imageUrl: `${environment.backendUrl}/static/images/P1_Botanical_Light.png`
       },
       {
         brandName: 'PURE CANVAS',
@@ -32,7 +33,7 @@ export class AssetService {
         audience: '18-24 (Gen Z)',
         objective: 'Brand Awareness',
         vibe: 'Minimalist',
-        imageUrl: 'http://localhost:8000/static/images/P2V1.png'
+        imageUrl: `${environment.backendUrl}/static/images/P2_Pure_Canvas.png`
       },
       {
         brandName: 'Verdant Apothecary',
@@ -41,7 +42,7 @@ export class AssetService {
         audience: '20-40',
         objective: 'Engagement',
         vibe: 'Nature',
-        imageUrl: 'http://localhost:8000/static/images/P3V1.png'
+        imageUrl: `${environment.backendUrl}/static/images/P3_Verdant_Apothecary.png`
       }
     ];
   }
