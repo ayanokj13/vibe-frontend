@@ -1,0 +1,70 @@
+<div class="min-h-screen p-10 flex flex-col items-center bg-gradient-to-br from-purple-100 via-purple-50 to-white dark:from-[#2a164d] dark:via-[#121212] dark:to-black transition-colors duration-500 relative">
+  
+  <div *ngIf="selectedImage" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 backdrop-blur-sm p-4 md:p-10 cursor-pointer" (click)="closeImage()">
+    <button class="absolute top-6 right-8 text-white hover:text-purple-400 text-5xl font-light transition-colors" (click)="closeImage()">&times;</button>
+    <img [src]="selectedImage" class="max-w-full max-h-full object-contain rounded-xl shadow-2xl cursor-auto" (click)="$event.stopPropagation()">
+  </div>
+
+  <div *ngIf="isDeploying" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-white/90 dark:bg-[#121212]/90 backdrop-blur-md transition-opacity">
+    <div class="w-16 h-16 border-4 border-purple-200 border-t-purple-600 dark:border-gray-800 dark:border-t-[#D4AF37] rounded-full animate-spin mb-6"></div>
+    <h2 class="text-3xl font-light tracking-wider text-purple-700 dark:text-[#D4AF37] mb-2">Deploying to RL Agent</h2>
+    <p class="text-gray-500 dark:text-gray-400">Connecting to Hugging Face Microservices...</p>
+  </div>
+
+  <header class="text-center mb-10 mt-4">
+    <h1 class="text-3xl font-light text-purple-700 dark:text-[#D4AF37] mb-3 drop-shadow-sm">Initial Generations Ready</h1>
+    <p class="text-gray-600 dark:text-gray-400 font-medium">Baseline creatives generated. Click any image to view full size.</p>
+  </header>
+
+  <div *ngIf="errorMessage" class="mb-6 px-4 py-3 bg-red-100 border border-red-400 text-red-700 rounded-lg">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="variants.length === 3" class="grid grid-cols-1 md:grid-cols-3 gap-8 w-full max-w-6xl mb-12">
+   
+    <div class="bg-white/80 dark:bg-[#1E1E1E]/80 backdrop-blur-xl p-5 rounded-2xl border border-purple-200 dark:border-gray-800 text-center shadow-lg transition-transform hover:-translate-y-1 flex flex-col h-full group">
+      <div class="h-64 bg-gray-100 dark:bg-black/50 rounded-xl mb-4 overflow-hidden border border-gray-200 dark:border-gray-700 relative">
+        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-10 pointer-events-none rounded-xl"><span class="text-white font-bold bg-black/50 px-3 py-1 rounded">View</span></div>
+        <img [src]="backendUrl + variants[0].img_url" class="w-full h-full object-cover cursor-pointer hover:scale-105 transition-transform duration-500" (click)="openImage(backendUrl + variants[0].img_url)">
+      </div>
+      <p class="text-sm font-bold text-gray-900 dark:text-white mb-2 line-clamp-1">"{{ variants[0].caption.headline }}"</p>
+      <p class="text-xs text-gray-600 dark:text-gray-400 mb-3 flex-grow line-clamp-3">{{ variants[0].caption.body }}</p>
+      <p class="text-[10px] font-medium text-purple-600 dark:text-[#D4AF37] break-words">{{ variants[0].caption.hashtags?.join(' ') }}</p>
+    </div>
+
+    <div class="bg-white/90 dark:bg-[#1E1E1E]/90 backdrop-blur-xl p-5 rounded-2xl border border-purple-500 dark:border-[#D4AF37] shadow-[0_0_20px_rgba(147,51,234,0.15)] dark:shadow-[0_0_20px_rgba(212,175,55,0.15)] text-center relative overflow-hidden transform scale-105 z-10 flex flex-col h-full group">
+      <div class="absolute top-0 left-0 w-full h-1.5 bg-purple-500 dark:bg-[#D4AF37]"></div>
+      <div class="h-64 bg-gray-100 dark:bg-black/50 rounded-xl mb-4 overflow-hidden border border-gray-200 dark:border-gray-700 relative">
+        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-10 pointer-events-none rounded-xl"><span class="text-white font-bold bg-black/50 px-3 py-1 rounded">View</span></div>
+        <img [src]="backendUrl + variants[1].img_url" class="w-full h-full object-cover cursor-pointer hover:scale-105 transition-transform duration-500" (click)="openImage(backendUrl + variants[1].img_url)">
+      </div>
+      <p class="text-sm font-bold text-gray-900 dark:text-white mb-2 line-clamp-1">"{{ variants[1].caption.headline }}"</p>
+      <p class="text-xs text-gray-600 dark:text-gray-400 mb-3 grow line-clamp-3">{{ variants[1].caption.body }}</p>
+      <p class="text-[10px] font-medium text-purple-600 dark:text-[#D4AF37] break-words">{{ variants[1].caption.hashtags?.join(' ') }}</p>
+    </div>
+
+    <div class="bg-white/80 dark:bg-[#1E1E1E]/80 backdrop-blur-xl p-5 rounded-2xl border border-purple-200 dark:border-gray-800 text-center shadow-lg transition-transform hover:-translate-y-1 flex flex-col h-full group">
+      <div class="h-64 bg-gray-100 dark:bg-black/50 rounded-xl mb-4 overflow-hidden border border-gray-200 dark:border-gray-700 relative">
+        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-10 pointer-events-none rounded-xl"><span class="text-white font-bold bg-black/50 px-3 py-1 rounded">View</span></div>
+        <img [src]="backendUrl + variants[2].img_url" class="w-full h-full object-cover cursor-pointer hover:scale-105 transition-transform duration-500" (click)="openImage(backendUrl + variants[2].img_url)">
+      </div>
+      <p class="text-sm font-bold text-gray-900 dark:text-white mb-2 line-clamp-1">"{{ variants[2].caption.headline }}"</p>
+      <p class="text-xs text-gray-600 dark:text-gray-400 mb-3 flex-grow line-clamp-3">{{ variants[2].caption.body }}</p>
+      <p class="text-[10px] font-medium text-purple-600 dark:text-[#D4AF37] break-words">{{ variants[2].caption.hashtags?.join(' ') }}</p>
+    </div>
+   
+  </div>
+
+  <div class="flex flex-wrap justify-center gap-4 mt-8">
+    <button (click)="regenerateCaptions()" [disabled]="isRegenerating || isDeploying"
+            class="px-8 py-3.5 bg-white/50 dark:bg-transparent backdrop-blur-sm border-2 border-purple-300 dark:border-gray-600 text-purple-700 dark:text-gray-300 font-bold rounded-xl shadow-sm hover:bg-purple-50 dark:hover:bg-gray-800 transition-colors disabled:opacity-50 flex items-center gap-2">
+      <span *ngIf="isRegenerating" class="w-4 h-4 border-2 border-purple-700 dark:border-gray-300 border-t-transparent rounded-full animate-spin"></span>
+      {{ isRegenerating ? 'Generating...' : 'Regenerate Captions' }}
+    </button>
+   
+    <button (click)="deployToSocialMedia()" [disabled]="isDeploying || isRegenerating"
+            class="px-8 py-3.5 bg-purple-600 text-white dark:bg-[#D4AF37] dark:text-black font-bold rounded-xl shadow-lg hover:bg-purple-700 dark:hover:bg-yellow-500 transition-all duration-300 disabled:opacity-50 hover:-translate-y-0.5">
+      Deploy to Mock Social Media & Optimize
+    </button>
+  </div>
+</div>

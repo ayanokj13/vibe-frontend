@@ -1,0 +1,106 @@
+<div class="min-h-screen p-10 flex flex-col items-center bg-gradient-to-br from-purple-100 via-purple-50 to-white dark:from-[#2a164d] dark:via-[#121212] dark:to-black transition-colors duration-500 relative">
+  
+  <div *ngIf="isLoading" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-white/90 dark:bg-[#121212]/90 backdrop-blur-md transition-opacity">
+    <div class="w-16 h-16 border-4 border-purple-200 border-t-purple-600 dark:border-gray-800 dark:border-t-[#D4AF37] rounded-full animate-spin mb-6"></div>
+    <h2 class="text-3xl font-light tracking-wider text-purple-700 dark:text-[#D4AF37] mb-2">Generating Baseline</h2>
+    <p class="text-gray-500 dark:text-gray-400">Consulting Groq LLM for AI Copywriting...</p>
+  </div>
+
+  <h1 class="text-3xl font-light mb-8 tracking-widest text-gray-900 dark:text-white drop-shadow-sm">
+    CAMPAIGN<span class="text-purple-600 dark:text-vibe-accent font-bold">ARCHITECT</span>
+  </h1>
+ 
+  <div class="bg-white/80 dark:bg-vibe-card/80 backdrop-blur-xl p-8 rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.08)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.4)] w-full max-w-3xl border border-purple-200 dark:border-gray-800">
+   
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+      <div>
+        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Campaign Name</label>
+        <input type="text" [(ngModel)]="campaignName" placeholder="Enter campaign name..."
+               class="w-full bg-gray-50 dark:bg-black/50 border border-gray-300 dark:border-gray-700 rounded-lg p-3 text-gray-900 dark:text-white focus:border-purple-500 dark:focus:border-vibe-accent outline-none transition-all duration-300 focus:ring-2 focus:ring-purple-500/20 dark:focus:ring-vibe-accent/20">
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Objective (For Text AI)</label>
+        <select [(ngModel)]="objective"
+                class="w-full bg-gray-50 dark:bg-black/50 border border-gray-300 dark:border-gray-700 rounded-lg p-3 text-gray-900 dark:text-white focus:border-purple-500 dark:focus:border-vibe-accent outline-none transition-all duration-300 focus:ring-2 focus:ring-purple-500/20 dark:focus:ring-vibe-accent/20">
+          <option>Brand Awareness</option>
+          <option>Sales / Conversions</option>
+          <option>New Launch</option>
+        </select>
+      </div>
+    </div>
+
+    <hr class="border-purple-100 dark:border-gray-800 my-8">
+
+    <h2 class="text-lg font-semibold text-purple-700 dark:text-vibe-accent mb-4 tracking-wide">BRAND & PRODUCT IDENTITY</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+      <div>
+        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Brand Name (Top Text)</label>
+        <input type="text" [(ngModel)]="brandName" placeholder="e.g. VibeBeauty"
+               class="w-full bg-gray-50 dark:bg-black/50 border border-gray-300 dark:border-gray-700 rounded-lg p-3 text-gray-900 dark:text-white focus:border-purple-500 dark:focus:border-vibe-accent outline-none transition-all duration-300 focus:ring-2 focus:ring-purple-500/20 dark:focus:ring-vibe-accent/20">
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Product Name (Bottom Text)</label>
+        <input type="text" [(ngModel)]="productName" placeholder="e.g. Glow Serum"
+               class="w-full bg-gray-50 dark:bg-black/50 border border-gray-300 dark:border-gray-700 rounded-lg p-3 text-gray-900 dark:text-white focus:border-purple-500 dark:focus:border-vibe-accent outline-none transition-all duration-300 focus:ring-2 focus:ring-purple-500/20 dark:focus:ring-vibe-accent/20">
+      </div>
+    </div>
+    <div class="mb-6">
+      <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Key Highlights / Benefits</label>
+      <textarea [(ngModel)]="highlights" placeholder="e.g. Organic, Anti-aging, 24hr hydration..." rows="3"
+                class="w-full bg-gray-50 dark:bg-black/50 border border-gray-300 dark:border-gray-700 rounded-lg p-3 text-gray-900 dark:text-white focus:border-purple-500 dark:focus:border-vibe-accent outline-none transition-all duration-300 focus:ring-2 focus:ring-purple-500/20 dark:focus:ring-vibe-accent/20 resize-none"></textarea>
+    </div>
+
+    <hr class="border-purple-100 dark:border-gray-800 my-8">
+
+    <h2 class="text-lg font-semibold text-purple-700 dark:text-vibe-accent mb-4 tracking-wide">VISUALS & TARGETING</h2>
+   
+    <div class="mb-6">
+      <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">Target Audience</label>
+      <div class="flex flex-wrap gap-3">
+        <button (click)="audience='18-24'"
+                [ngClass]="audience === '18-24' ? 'border-purple-500 bg-purple-100 text-purple-800 dark:border-vibe-accent dark:bg-vibe-accent/20 dark:text-white shadow-md' : 'border-gray-300 bg-white text-gray-600 dark:border-gray-700 dark:bg-black/40 dark:text-gray-400 hover:border-purple-400 dark:hover:border-gray-500'"
+                class="px-6 py-2.5 rounded-full border-2 transition-all duration-300 text-sm font-semibold">18–24</button>
+        <button (click)="audience='25-34'"
+                [ngClass]="audience === '25-34' ? 'border-purple-500 bg-purple-100 text-purple-800 dark:border-vibe-accent dark:bg-vibe-accent/20 dark:text-white shadow-md' : 'border-gray-300 bg-white text-gray-600 dark:border-gray-700 dark:bg-black/40 dark:text-gray-400 hover:border-purple-400 dark:hover:border-gray-500'"
+                class="px-6 py-2.5 rounded-full border-2 transition-all duration-300 text-sm font-semibold">25–34</button>
+        <button (click)="audience='35-44'"
+                [ngClass]="audience === '35-44' ? 'border-purple-500 bg-purple-100 text-purple-800 dark:border-vibe-accent dark:bg-vibe-accent/20 dark:text-white shadow-md' : 'border-gray-300 bg-white text-gray-600 dark:border-gray-700 dark:bg-black/40 dark:text-gray-400 hover:border-purple-400 dark:hover:border-gray-500'"
+                class="px-6 py-2.5 rounded-full border-2 transition-all duration-300 text-sm font-semibold">35–44</button>
+      </div>
+    </div>
+
+    <div class="mb-8">
+      <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">Tone / Vibe</label>
+      <div class="flex flex-wrap gap-3">
+        <button (click)="vibe = 'Luxury'"
+                [ngClass]="vibe === 'Luxury' ? 'border-purple-500 bg-purple-100 text-purple-800 dark:border-vibe-accent dark:bg-vibe-accent/20 dark:text-white shadow-md' : 'border-gray-300 bg-white text-gray-600 dark:border-gray-700 dark:bg-black/40 dark:text-gray-400 hover:border-purple-400 dark:hover:border-gray-500'"
+                class="px-6 py-2.5 rounded-xl border-2 transition-all duration-300 text-sm font-semibold">Luxury</button>
+        <button (click)="vibe = 'Minimalist'"
+                [ngClass]="vibe === 'Minimalist' ? 'border-purple-500 bg-purple-100 text-purple-800 dark:border-vibe-accent dark:bg-vibe-accent/20 dark:text-white shadow-md' : 'border-gray-300 bg-white text-gray-600 dark:border-gray-700 dark:bg-black/40 dark:text-gray-400 hover:border-purple-400 dark:hover:border-gray-500'"
+                class="px-6 py-2.5 rounded-xl border-2 transition-all duration-300 text-sm font-semibold">Minimalist</button>
+        <button (click)="vibe = 'Nature'"
+                [ngClass]="vibe === 'Nature' ? 'border-purple-500 bg-purple-100 text-purple-800 dark:border-vibe-accent dark:bg-vibe-accent/20 dark:text-white shadow-md' : 'border-gray-300 bg-white text-gray-600 dark:border-gray-700 dark:bg-black/40 dark:text-gray-400 hover:border-purple-400 dark:hover:border-gray-500'"
+                class="px-6 py-2.5 rounded-xl border-2 transition-all duration-300 text-sm font-semibold">Nature</button>
+        <button (click)="vibe = 'Gold'"
+                [ngClass]="vibe === 'Gold' ? 'border-purple-500 bg-purple-100 text-purple-800 dark:border-vibe-accent dark:bg-vibe-accent/20 dark:text-white shadow-md' : 'border-gray-300 bg-white text-gray-600 dark:border-gray-700 dark:bg-black/40 dark:text-gray-400 hover:border-purple-400 dark:hover:border-gray-500'"
+                class="px-6 py-2.5 rounded-xl border-2 transition-all duration-300 text-sm font-semibold">Gold</button>
+      </div>
+    </div>
+
+    <div class="mb-10">
+      <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Product Image (Required)</label>
+      <input type="file" (change)="onFileSelected($event)" accept="image/*"
+             class="w-full bg-gray-50 dark:bg-black/50 border border-gray-300 dark:border-gray-700 rounded-lg p-3 text-gray-600 dark:text-gray-400 file:mr-4 file:py-2.5 file:px-5 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-purple-100 file:text-purple-700 dark:file:bg-vibe-accent/20 dark:file:text-vibe-accent hover:file:bg-purple-200 dark:hover:file:bg-vibe-accent/30 transition-colors cursor-pointer outline-none focus:ring-2 focus:ring-purple-500/20 dark:focus:ring-vibe-accent/20">
+    </div>
+
+    <button (click)="generateCampaign()" [disabled]="isLoading"
+            class="w-full bg-purple-600 text-white dark:bg-vibe-accent dark:text-black font-bold text-lg tracking-wide py-4 rounded-xl shadow-lg hover:bg-purple-700 dark:hover:bg-yellow-500 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed hover:-translate-y-0.5">
+      <span *ngIf="!isLoading">Proceed to Creative Studio &rarr;</span>
+      <span *ngIf="isLoading" class="flex items-center justify-center">
+        <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-current" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+        Generating Assets...
+      </span>
+    </button>
+   
+  </div>
+</div>

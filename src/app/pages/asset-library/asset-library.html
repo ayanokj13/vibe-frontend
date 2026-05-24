@@ -1,0 +1,66 @@
+<div class="min-h-screen p-6 md:p-10 bg-gradient-to-br from-purple-100 via-purple-50 to-white dark:from-[#2a164d] dark:via-[#121212] dark:to-black transition-colors duration-500">
+  
+  <header class="flex justify-between items-center mb-10 border-b border-purple-200 dark:border-gray-800 pb-4">
+    <div class="flex items-center gap-4">
+      <button routerLink="/dashboard" class="text-gray-500 hover:text-purple-700 dark:hover:text-white transition-colors">
+        &larr; Back
+      </button>
+      <h1 class="text-2xl font-light tracking-widest text-gray-900 dark:text-white drop-shadow-sm">
+        ASSET<span class="text-purple-600 dark:text-[#D4AF37] font-bold">LIBRARY</span>
+      </h1>
+    </div>
+  </header>
+
+  <div class="flex justify-center mb-12">
+    <div class="bg-white/50 dark:bg-black/50 backdrop-blur-md p-1 rounded-xl flex gap-2 border border-purple-200 dark:border-gray-800">
+      <button (click)="activeTab = 'inventory'" 
+              [ngClass]="activeTab === 'inventory' ? 'bg-purple-100 text-purple-800 dark:bg-[#1E1E1E] dark:text-white shadow' : 'text-gray-500 hover:text-gray-900 dark:hover:text-white'"
+              class="px-8 py-2.5 rounded-lg text-sm font-medium transition-all duration-300">
+        My Inventory
+      </button>
+      <button (click)="activeTab = 'templates'" 
+              [ngClass]="activeTab === 'templates' ? 'bg-purple-100 text-purple-800 dark:bg-[#1E1E1E] dark:text-white shadow' : 'text-gray-500 hover:text-gray-900 dark:hover:text-white'"
+              class="px-8 py-2.5 rounded-lg text-sm font-medium transition-all duration-300">
+        Demo Templates
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="activeTab === 'inventory'" class="text-center py-20">
+    <p class="text-gray-500 dark:text-gray-400 mb-4">Your vault is currently empty.</p>
+    <p class="text-sm text-gray-400 dark:text-gray-600">Connect to Supabase to view saved assets.</p>
+  </div>
+
+  <div *ngIf="activeTab === 'templates'" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    
+    <div *ngFor="let asset of assets" 
+         class="group bg-white/80 dark:bg-[#1E1E1E]/80 backdrop-blur-xl rounded-2xl border border-purple-200 dark:border-gray-800 overflow-hidden shadow-lg hover:shadow-[0_0_25px_rgba(147,51,234,0.15)] dark:hover:shadow-[0_0_25px_rgba(212,175,55,0.15)] transition-all duration-300 hover:-translate-y-1 relative flex flex-col h-full">
+      
+      <div class="h-64 overflow-hidden relative">
+        <img [src]="asset.imageUrl" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+        <span class="absolute top-4 right-4 bg-black/60 backdrop-blur-sm text-white text-xs font-bold px-3 py-1 rounded-full border border-gray-600">
+          {{ asset.vibe }}
+        </span>
+      </div>
+
+      <div class="p-6 flex-grow flex flex-col">
+        <p class="text-xs font-bold text-purple-600 dark:text-[#D4AF37] mb-1 uppercase tracking-wider">{{ asset.brandName }}</p>
+        <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-3">{{ asset.productName }}</h3>
+        
+        <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 line-clamp-2 flex-grow">{{ asset.highlights }}</p>
+        
+        <div class="flex gap-2 mb-6">
+          <span class="text-[10px] font-semibold bg-gray-100 dark:bg-black/50 text-gray-600 dark:text-gray-300 px-2.5 py-1 rounded-md border border-gray-200 dark:border-gray-700">{{ asset.audience }}</span>
+          <span class="text-[10px] font-semibold bg-gray-100 dark:bg-black/50 text-gray-600 dark:text-gray-300 px-2.5 py-1 rounded-md border border-gray-200 dark:border-gray-700">{{ asset.objective }}</span>
+        </div>
+
+        <button (click)="launchWithAsset(asset)" 
+                class="w-full bg-purple-100 dark:bg-[#D4AF37]/10 text-purple-700 dark:text-[#D4AF37] border border-purple-300 dark:border-[#D4AF37]/30 font-bold py-3 rounded-xl group-hover:bg-purple-600 group-hover:text-white dark:group-hover:bg-[#D4AF37] dark:group-hover:text-black transition-colors duration-300">
+          Launch Campaign &rarr;
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>

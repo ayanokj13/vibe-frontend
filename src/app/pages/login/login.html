@@ -1,0 +1,40 @@
+<div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-purple-100 via-purple-50 to-white dark:from-[#2a164d] dark:via-[#121212] dark:to-black transition-colors duration-500 p-4">
+  <div class="bg-white/80 dark:bg-[#1E1E1E]/80 backdrop-blur-xl p-10 rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.08)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.4)] w-full max-w-md border border-purple-200 dark:border-gray-800 text-center">
+    
+    <h1 class="text-4xl font-light tracking-widest mb-2 text-gray-900 dark:text-white drop-shadow-sm">
+      VIBE<span class="text-purple-600 dark:text-[#D4AF37] font-bold">AI</span>
+    </h1>
+    <p class="text-gray-500 dark:text-gray-400 text-sm mb-8">
+      {{ isLoginMode ? 'Welcome back. Please log in.' : 'Create your tester account.' }}
+    </p>
+    
+    <div *ngIf="errorMessage" class="mb-4 p-3 bg-red-100 dark:bg-red-900/30 border border-red-300 dark:border-red-800 text-red-600 dark:text-red-400 text-sm rounded-lg text-left">
+      {{ errorMessage }}
+    </div>
+
+    <div class="relative overflow-hidden transition-all duration-300" [ngClass]="isLoginMode ? 'h-0 opacity-0 mb-0' : 'h-14 opacity-100 mb-4'">
+      <input *ngIf="!isLoginMode" type="text" [(ngModel)]="fullName" placeholder="Full Name" 
+             class="w-full bg-gray-50 dark:bg-black/50 border border-gray-300 dark:border-gray-700 rounded-lg p-3 text-gray-900 dark:text-white outline-none focus:border-purple-500 dark:focus:border-[#D4AF37] transition-all duration-300 focus:ring-2 focus:ring-purple-500/20 dark:focus:ring-[#D4AF37]/20">
+    </div>
+
+    <input type="email" [(ngModel)]="email" placeholder="Email Address" 
+           class="w-full bg-gray-50 dark:bg-black/50 border border-gray-300 dark:border-gray-700 rounded-lg p-3 mb-4 text-gray-900 dark:text-white outline-none focus:border-purple-500 dark:focus:border-[#D4AF37] transition-all duration-300 focus:ring-2 focus:ring-purple-500/20 dark:focus:ring-[#D4AF37]/20">
+    
+    <input type="password" [(ngModel)]="password" placeholder="Password" (keyup.enter)="onSubmit()"
+           class="w-full bg-gray-50 dark:bg-black/50 border border-gray-300 dark:border-gray-700 rounded-lg p-3 mb-8 text-gray-900 dark:text-white outline-none focus:border-purple-500 dark:focus:border-[#D4AF37] transition-all duration-300 focus:ring-2 focus:ring-purple-500/20 dark:focus:ring-[#D4AF37]/20">
+    
+    <button (click)="onSubmit()" [disabled]="isLoading"
+            class="w-full bg-purple-600 text-white dark:bg-[#D4AF37] dark:text-black font-bold text-lg tracking-wide py-3 rounded-xl shadow-lg hover:bg-purple-700 dark:hover:bg-yellow-500 transition-all duration-300 hover:-translate-y-0.5 flex items-center justify-center gap-2 mb-6">
+      <span *ngIf="isLoading" class="w-5 h-5 border-2 border-white dark:border-black border-t-transparent rounded-full animate-spin"></span>
+      {{ isLoading ? 'Processing...' : (isLoginMode ? 'Secure Login' : 'Create Account') }}
+    </button>
+
+    <p class="text-sm text-gray-600 dark:text-gray-400">
+      {{ isLoginMode ? "Don't have an account?" : "Already have an account?" }}
+      <button (click)="toggleMode()" class="text-purple-600 dark:text-[#D4AF37] font-bold hover:underline ml-1 outline-none">
+        {{ isLoginMode ? 'Sign up' : 'Log in' }}
+      </button>
+    </p>
+
+  </div>
+</div>

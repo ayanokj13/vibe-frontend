@@ -1,0 +1,106 @@
+<div class="min-h-screen p-4 md:p-8 bg-gradient-to-b from-[#fcd4f6] to-[#f4e2ff] dark:from-[#2a164d] dark:to-[#121212] transition-colors duration-500 overflow-x-hidden relative">
+ 
+  <div *ngIf="selectedImage" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 backdrop-blur-sm p-4 md:p-10 cursor-pointer" (click)="closeImage()">
+    <button class="absolute top-6 right-8 text-white hover:text-gray-300 text-5xl font-light transition-colors" (click)="closeImage()">&times;</button>
+    <img [src]="selectedImage" class="max-w-full max-h-full object-contain rounded-xl shadow-2xl cursor-auto" (click)="$event.stopPropagation()">
+  </div>
+
+  <header class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 sm:gap-0 mb-8 border-b border-purple-300/50 dark:border-gray-800 pb-4 w-full max-w-5xl mx-auto">
+    <div class="flex items-center gap-3">
+      <button routerLink="/dashboard" class="text-gray-600 dark:text-gray-400 hover:text-purple-700 dark:hover:text-white transition-colors font-medium">
+        &larr; Back
+      </button>
+      <h1 class="text-xl md:text-2xl font-light tracking-widest text-gray-900 dark:text-white drop-shadow-sm">
+        VIBE<span class="text-purple-600 dark:text-[#D4AF37] font-bold">MONITOR</span>
+      </h1>
+    </div>
+    <div>
+      <span *ngIf="isOptimizing" class="px-4 py-1.5 bg-purple-100 text-purple-700 dark:bg-green-900/50 dark:text-green-400 font-semibold text-xs rounded-full animate-pulse border border-purple-300 dark:border-green-800 shadow-sm whitespace-nowrap">
+        ● RL AGENT ACTIVE (2 PHASES)
+      </span>
+      <span *ngIf="!isOptimizing" class="px-4 py-1.5 bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400 font-semibold text-xs rounded-full border border-gray-300 dark:border-gray-700 shadow-sm whitespace-nowrap">
+        ● OPTIMIZATION COMPLETE
+      </span>
+    </div>
+  </header>
+
+  <div class="mb-10 w-full max-w-5xl mx-auto">
+    <h2 class="text-2xl md:text-3xl font-light tracking-wide text-center mb-4 text-gray-900 dark:text-white">PPO Reward Evolution</h2>
+    <p class="text-center text-sm text-gray-600 dark:text-gray-400 mb-6">Tracking the Reinforcement Learning Agent's compound reward score (R_t) across iterations.</p>
+    <div class="bg-white/80 dark:bg-[#1E1E1E]/80 backdrop-blur-xl p-4 md:p-6 border border-purple-200 dark:border-gray-700 rounded-2xl shadow-lg h-64 md:h-80 w-full relative">
+      <canvas #rewardChart></canvas>
+    </div>
+  </div>
+
+  <div class="w-full max-w-5xl mx-auto">
+    <h2 class="text-2xl md:text-3xl font-light tracking-wide text-center mb-6 text-gray-900 dark:text-white">Generated Variants</h2>
+    
+    <div class="flex flex-col gap-8 mb-10">
+      
+      <div *ngFor="let variant of campaignVariants" class="bg-white/90 dark:bg-[#1E1E1E]/90 backdrop-blur-xl border border-purple-100 dark:border-gray-700 rounded-3xl p-5 md:p-8 flex flex-col md:flex-row gap-8 shadow-xl transition-all hover:shadow-2xl">
+        
+        <div class="w-full md:w-5/12 flex flex-col items-center">
+          <div class="flex justify-between w-full mb-3 px-2">
+            <h3 class="text-lg font-bold text-gray-900 dark:text-white">Variant {{ variant.iteration }}</h3>
+            <span *ngIf="variant.iteration > 3" class="text-xs font-bold text-green-600 dark:text-green-400 bg-green-100 dark:bg-green-900/30 px-2 py-1 rounded">Phase 2 Refined</span>
+          </div>
+          <div class="w-full relative group overflow-hidden rounded-xl border-2 border-transparent hover:border-purple-400 dark:hover:border-[#D4AF37] transition-all cursor-pointer" (click)="openImage(variant.image)">
+            <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-10">
+              <span class="text-white font-bold bg-black/60 backdrop-blur-sm border border-gray-400 px-5 py-2 rounded-xl flex items-center gap-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path></svg> Expand
+              </span>
+            </div>
+            <img [src]="variant.image" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-[1.03] shadow-md">
+          </div>
+        </div>
+
+        <div class="w-full md:w-7/12 flex flex-col justify-end gap-6 mt-2">
+          
+          <div class="p-6 rounded-2xl flex flex-col justify-center bg-purple-50/50 dark:bg-black/30 border border-purple-100 dark:border-gray-800 h-full">
+            <p class="text-[10px] uppercase font-bold text-gray-400 mb-2">Groq LLM Copy</p>
+            <h4 class="text-xl md:text-2xl font-bold mb-3 text-gray-900 dark:text-white leading-snug">{{ variant.caption?.headline }}</h4>
+            <p class="text-sm md:text-base text-gray-700 dark:text-gray-300 mb-4 italic">"{{ variant.caption?.body }}"</p>
+            <p class="text-xs md:text-sm font-semibold text-purple-600 dark:text-[#D4AF37]">{{ variant.caption?.hashtags?.join(' ') }}</p>
+          </div>
+
+          <div class="flex gap-3 md:gap-4 h-24 md:h-28">
+            
+            <div class="flex-1 bg-gradient-to-br from-rose-50 to-rose-100 dark:from-rose-900/20 dark:to-rose-900/5 border border-rose-200 dark:border-rose-800/50 rounded-2xl flex flex-col items-center justify-center shadow-sm relative overflow-hidden group">
+              <div class="absolute -right-3 -top-3 opacity-10 group-hover:opacity-20 transition-opacity group-hover:scale-110 duration-300">
+                <svg class="w-16 h-16 text-rose-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              </div>
+              <span class="text-xs md:text-sm font-semibold text-rose-700 dark:text-rose-400 tracking-wide z-10 flex items-center gap-1.5 uppercase">
+                Likes
+              </span>
+              <span class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mt-1 z-10">{{ variant.likes }}</span>
+            </div>
+            
+            <div class="flex-1 bg-gradient-to-br from-amber-50 to-amber-100 dark:from-amber-900/20 dark:to-amber-900/5 border border-amber-200 dark:border-amber-800/50 rounded-2xl flex flex-col items-center justify-center shadow-sm relative overflow-hidden group">
+              <div class="absolute -right-3 -bottom-3 opacity-10 group-hover:opacity-20 transition-opacity group-hover:scale-110 duration-300">
+                 <svg class="w-16 h-16 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"></path></svg>
+              </div>
+              <span class="text-xs md:text-sm font-semibold text-amber-700 dark:text-amber-400 tracking-wide z-10 uppercase">Sim. CTR</span>
+              <span class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mt-1 z-10">{{ variant.ctr | number:'1.1-2' }}%</span>
+            </div>
+            
+            <div class="flex-1 bg-gradient-to-br from-purple-50 to-purple-100 dark:from-purple-900/20 dark:to-purple-900/5 border border-purple-200 dark:border-purple-800/50 rounded-2xl flex flex-col items-center justify-center shadow-sm relative overflow-hidden group">
+              <div class="absolute -left-3 -bottom-3 opacity-10 group-hover:opacity-20 transition-opacity group-hover:scale-110 duration-300">
+                <svg class="w-16 h-16 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+              </div>
+              <span class="text-xs md:text-sm font-semibold text-purple-700 dark:text-purple-400 tracking-wide z-10 text-center leading-tight uppercase">RL Score</span>
+              <span class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mt-1 z-10">{{ variant.rlScore | number:'1.1-2' }}</span>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div *ngIf="campaignVariants.length === 0" class="text-center py-32 text-gray-500 dark:text-gray-400 flex flex-col items-center justify-center">
+      <div class="w-12 h-12 border-4 border-purple-200 border-t-purple-600 dark:border-gray-800 dark:border-t-[#D4AF37] rounded-full animate-spin mb-4"></div>
+      <p class="text-xl animate-pulse font-light tracking-wide">Awaiting data from Reinforcement Learning Agent...</p>
+    </div>
+
+  </div>
+</div>

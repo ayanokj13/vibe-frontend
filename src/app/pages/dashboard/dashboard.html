@@ -1,0 +1,62 @@
+<div class="min-h-screen p-6 md:p-10 bg-gradient-to-br from-purple-100 via-purple-50 to-white dark:from-[#2a164d] dark:via-[#121212] dark:to-black transition-colors duration-500">
+  
+  <div class="flex justify-end mb-4">
+    <div class="flex items-center gap-3 bg-white/50 dark:bg-black/30 backdrop-blur-md px-4 py-2 rounded-full border border-purple-200 dark:border-gray-800">
+      <div class="w-2 h-2 rounded-full" [ngClass]="isFullAccess ? 'bg-green-500' : 'bg-blue-500'"></div>
+      <span class="text-xs font-semibold text-gray-700 dark:text-gray-300">{{ userEmail }}</span>
+      <span class="text-[10px] uppercase font-bold px-2 py-0.5 rounded-md" 
+            [ngClass]="isFullAccess ? 'bg-green-100 text-green-700 dark:bg-green-900/50 dark:text-green-400' : 'bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-400'">
+        {{ isFullAccess ? 'Admin' : 'Tester' }}
+      </span>
+      <button (click)="logout()" class="text-xs text-red-500 hover:text-red-700 ml-2 font-bold cursor-pointer">Log Out</button>
+    </div>
+  </div>
+
+  <header class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 sm:gap-0 mb-10 border-b border-purple-200 dark:border-gray-800 pb-5">
+    <h1 class="text-2xl font-light tracking-widest text-gray-900 dark:text-white drop-shadow-sm">
+      CAMPAIGN<span class="text-purple-600 dark:text-[#D4AF37] font-bold">HUB</span>
+    </h1>
+    
+    <div class="flex flex-wrap gap-4 w-full sm:w-auto items-center">
+      <button routerLink="/assets" 
+              class="flex-1 sm:flex-none bg-white/50 dark:bg-transparent border border-purple-300 dark:border-gray-600 text-purple-700 dark:text-gray-300 px-6 py-2.5 rounded-xl font-bold hover:bg-purple-50 dark:hover:bg-gray-800 transition-colors shadow-sm text-sm text-center">
+        Browse Demo Assets
+      </button>
+
+      <div class="relative group flex-1 sm:flex-none">
+        <button [routerLink]="isFullAccess ? '/creator' : null" 
+                [disabled]="!isFullAccess"
+                [ngClass]="isFullAccess ? 'bg-purple-600 text-white dark:bg-[#D4AF37] dark:text-black hover:bg-purple-700 dark:hover:bg-yellow-500 hover:-translate-y-0.5' : 'bg-gray-300 text-gray-500 dark:bg-gray-800 dark:text-gray-600 cursor-not-allowed'"
+                class="w-full px-6 py-2.5 rounded-xl shadow-md font-bold transition-all duration-300 text-sm text-center flex items-center justify-center gap-2">
+          <span *ngIf="!isFullAccess">🔒</span> + Custom Campaign
+        </button>
+        <div *ngIf="!isFullAccess" class="absolute top-full right-0 mt-2 w-48 bg-black/80 backdrop-blur-md text-white text-[10px] text-center rounded py-1.5 opacity-0 group-hover:opacity-100 transition-opacity z-10 pointer-events-none">
+          Locked. Use "Browse Demo Assets" to test pre-generated content.
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" *ngIf="activeCampaigns.length > 0">
+    <div *ngFor="let campaign of activeCampaigns" 
+         class="bg-white/80 dark:bg-[#1E1E1E]/80 backdrop-blur-xl p-6 rounded-2xl border border-purple-200 dark:border-gray-800 relative cursor-pointer hover:border-purple-500 dark:hover:border-[#D4AF37] shadow-[0_8px_30px_rgb(0,0,0,0.08)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.4)] transition-all duration-300 hover:-translate-y-1" 
+         [routerLink]="['/monitor', campaign.batch_id]">
+      <span class="absolute top-4 right-4 text-[10px] sm:text-xs font-semibold bg-purple-100 text-purple-700 dark:bg-green-900/50 dark:text-green-400 border border-purple-200 dark:border-green-800 px-3 py-1 rounded-full shadow-sm"
+            [ngClass]="campaign.isLive ? 'animate-pulse' : ''">
+        {{ campaign.isLive ? '● LIVE' : 'COMPLETED' }}
+      </span>
+      <h3 class="text-xl font-semibold text-purple-700 dark:text-[#D4AF37] mb-2 tracking-wide pr-16">{{ campaign.name }}</h3>
+      <p class="text-gray-600 dark:text-gray-400 text-sm font-medium">Target Vibe: {{ campaign.vibe }}</p>
+    </div>
+  </div>
+
+  <div *ngIf="activeCampaigns.length === 0" class="flex flex-col items-center justify-center py-20 text-center">
+    <div class="bg-purple-100 dark:bg-gray-800 w-24 h-24 rounded-full flex items-center justify-center mb-6 shadow-inner">
+      <span class="text-4xl text-purple-300 dark:text-gray-600">📁</span>
+    </div>
+    <h3 class="text-2xl font-light text-gray-900 dark:text-white mb-2">No Active Campaigns</h3>
+    <p class="text-gray-500 dark:text-gray-400 mb-6 max-w-md">You haven't launched any optimization campaigns yet. Browse the demo assets or create a custom campaign to get started.</p>
+  </div>
+  
+</div>
